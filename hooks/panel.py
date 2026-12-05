@@ -9,16 +9,28 @@ system frame with the paths to the interpreter and the hook. Blocking by a decis
 tokens. Zero tokens and clean output are unreachable at the same time, so there is no command at
 all: the panel shows itself.
 """
-import json, os, sys
+import json, os, re, sys
 
 sys.path.insert(0, os.path.join(os.path.expanduser("~"), ".claude", "kit"))
 import ctxlib  # noqa: E402
+
+# The speech rule lives in global.md, read once at the top of a long context; by the middle of a session the
+# agent answers from its working layer instead. A line beside each message keeps it where the answer is
+# written.
+SPEECH = ("Answering the author: his question first, in his words; the conclusion from the goal, a chain "
+          "not a list; no labels of your own; doubt once, with its boundary. Cannot say it three times "
+          "shorter — not thought through yet.")
+WHY = re.compile(r"зачем|почему|не понял|непонятно|не понятно|опять|я же (сказал|говорил|просил)", re.I)
+WHY_HINT = (" If he questions the direction (not a technical why, not a plain «explain again»): do not "
+            "agree and do not explain the slip — quote the task's statement, lay the chain from it to what "
+            "you are doing, say where it breaks, go back to it.")
 
 def main(d):
     ctxlib.utf8_io()
     if ctxlib.cfg().get("panel_on_prompt", True) and not ctxlib.panel_on():
         ctxlib.panel_toggle()
 
+    ctx = []
     # The intake after a closing: SessionStart only puts the instruction into the context, while the
     # agent can start work only from a message. We duplicate the instruction into the very first
     # prompt — that way the intake starts regardless of what the author wrote.
@@ -27,14 +39,18 @@ def main(d):
     if st.get("pending_open"):
         ctxlib.state_save(sid, {"pending_open": False})
         pend = st.get("pending_open")
+        ctx.append("BEFORE answering this message: " + ctxlib.intake_lead(pend)
+                   + ctxlib.intake_body(pend)
+                   + ("" if isinstance(pend, dict) and pend.get("choices") else
+                      " Verify what is written against reality, give the gate, answer, then work on.")
+                   + " If the message cancels the intake — obey it.")
+    p = d.get("prompt") or ""
+    # Messages of other sessions and task notices arrive through the same event; they are not the author.
+    if ctxlib.cfg()["speech_hint"] and not re.search(r"<(agent-message|cross-session-message|task-notification)", p):
+        ctx.append(SPEECH + (WHY_HINT if WHY.search(p) else ""))
+    if ctx:
         sys.stdout.write(json.dumps({"hookSpecificOutput": {
-            "hookEventName": "UserPromptSubmit",
-            "additionalContext":
-                "BEFORE answering this message: " + ctxlib.intake_lead(pend)
-                + ctxlib.intake_body(pend)
-                + ("" if isinstance(pend, dict) and pend.get("choices") else
-                   " Verify what is written against reality, give the gate, answer, then work on.")
-                + " If the message cancels the intake — obey it."}},
+            "hookEventName": "UserPromptSubmit", "additionalContext": " ".join(ctx)}},
             ensure_ascii=False))
 
 

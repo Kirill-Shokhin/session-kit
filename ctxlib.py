@@ -28,6 +28,7 @@ DEFAULTS = {
     "hide_sec": 120,      # older than this reading a session is considered closed
     "panel_sec": 15,      # how many seconds the panel stays unfolded
     "panel_on_prompt": True,  # and it unfolds by itself after every message
+    "speech_hint": True,  # a line on how to answer beside every message of the author
     "fallback_window": 200000,
     # The switch: autonomous — the agent decides on its own and brings only what passed the
     # critics; stepwise — the author verifies every step (the mode for scarce limits).
@@ -59,8 +60,9 @@ def cfg():
             d[k] = DEFAULTS[k]
     if d.get("mode") not in ("autonomous", "stepwise"):
         d["mode"] = DEFAULTS["mode"]
-    if not isinstance(d.get("panel_on_prompt"), bool):
-        d["panel_on_prompt"] = DEFAULTS["panel_on_prompt"]
+    for k in ("panel_on_prompt", "speech_hint"):
+        if not isinstance(d.get(k), bool):
+            d[k] = DEFAULTS[k]
     return d
 
 

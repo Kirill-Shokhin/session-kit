@@ -63,7 +63,7 @@ def is_delivery(msg):
     if neg and abs(neg.start() - done.start()) < 60:   # a negation next to the readiness marker
         return False
     weak = WEAK_RE.search(msg)
-    return not (weak and weak.start() < done.start())
+    return False if weak and weak.start() < done.start() else done.group(0)
 
 # THE AGENT'S OWN ID, WHEN IT CHANGED UNDER IT. A conversation moved into a background job runs on
 # under a new session id with no SessionStart, so the agent keeps the old one from its context. It
@@ -134,7 +134,7 @@ def main(d):
     if (c.get("mode", "autonomous") == "autonomous"
             and st.get("state") != "closed"
             and (pct is None or pct < c["hard_pct"])
-            and is_delivery(d.get("last_assistant_message"))):
+            and (hit := is_delivery(d.get("last_assistant_message")))):
         # A SESSION ALREADY CLOSED IS NOT GATED. The ritual ends by declaring the work finished,
         # and that phrasing is exactly what the detector looks for: the closing collided with the
         # gate and the agent was sent to the critics while the handoff was already written.
@@ -174,7 +174,7 @@ def main(d):
             ctxlib.state_save(sid, {"gate_at": pct, "gate_blind": pct is None})
             ctxlib.event("verify_gate", sid, pct or 0, d.get("cwd", ""))
             err(chr(10).join([
-                "READINESS DECLARED, THERE IS NO CONSENSUS.",
+                "READINESS DECLARED, THERE IS NO CONSENSUS (read as a delivery: «%s»)." % hit,
                 "The author looks at a result that passed a check, not at the moment when it seemed",
                 "to you that the work had ended.",
                 "",
@@ -184,9 +184,10 @@ def main(d):
                 "",
                 "You did not run it — then before delivering:",
                 "1. Agent(subagent_type=\"kit-critic\") with the goal in the author's own words or",
-                "   document, the path to what you deliver and the angle that matters — not your",
-                "   hypotheses, not a checklist, not a retelling. A plan, an analysis or a derivation",
-                "   the author will act on is a result too. A finding is a suspicion: check it against",
+                "   document, the path to what you deliver and the angle that matters (added to the",
+                "   critic's questions, never in place of whether the work answers the goal) — not your",
+                "   hypotheses, not a checklist, not a retelling. A plan, an analysis, a derivation, a",
+                "   number or a page the author will act on is a result too, an interim one included. A finding is a suspicion: check it against",
                 "   the source before fixing it; one you dispute goes to the author beside your reason.",
                 "2. A fix that changes the substance — and a fresh kit-critic over the whole again. Done",
                 "   when it finds nothing that changes what the author acts on; a wording fix needs",
@@ -250,7 +251,8 @@ def main(d):
                 "4. If the wording of the ritual got in the way or led past the point — a line in\n"
                 "   ~/.claude/kit/FEEDBACK.md: what was said, what came out, what was missing.\n\n"
                 "If the author asked you to hold on — obey him, finish what he named and close\n"
-                "right after. I will not stay silent until the end of the session: I will remind\n"
+                "right after; if he forbade closing until his word, wait for it — these reminders\n"
+                "do not lift it. I will not stay silent until the end of the session: I will remind\n"
                 "you when the window grows, the more often the closer the limit is.\n"
                 % (round(pct), ctxlib.fmt(used, size), CTX_CMD, sid))
             # the stop code must survive a failure of this cosmetic line: it only sets the
@@ -265,8 +267,8 @@ def main(d):
 
     # NO WARNING AHEAD OF THE CLOSING. A notice "the closing is near" before the threshold only
     # got in the way: the agent wound down work it could still do, or closed early,
-    # and a stop hook that holds the console on its owed moves (`gfso hold`) then kept it — two
-    # hooks pulling apart. One number: below it work, at it close (the author, 2026-11-23).
+    # and a stop hook that holds the console on its owed moves (a project's hold hook) then kept it — two
+    # hooks pulling apart. One number: below it work, at it close.
 
     # a quiet nudge on the GROWTH of the window: the growth is proportional to the work done,
     # and hence to the number of forks that would otherwise stay unwritten

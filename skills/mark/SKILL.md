@@ -26,7 +26,9 @@ runs and small fixes do not go into the journal: it is not a work log, it is a m
 `.claude/journal/<YYYY-MM-DD>-<short task slug>.md` — a file per session, relative to the WORK (its
 `.claude/ritual.md` overrides both the place and the naming), not to the directory the console stands in.
 The date in the name is the day the session BEGAN, read off the machine like the timestamps below — the
-closing takes the name of the archive from this one.
+closing takes the name of the archive from this one. A session keeps writing into its own journal to
+the end, past midnight too: before creating one, look ON DISK for a journal whose header carries your
+session id; a file of the same name that another session started gets a suffix, not your entries.
 
 One shared file will not do: it grows, and the closing ritual is forced to read the
 whole history of the project instead of its own session. Provenance rests not on the number of files, but
@@ -44,14 +46,21 @@ the journal of its own — that is what holds the provenance: it is visible who 
 
 ## Format
 
-FIRST READ THE TIME OFF THE MACHINE, THEN WRITE THE ENTRY — never off your own sense of it, and not as a
-check after the entry is composed:
+THE TIME IN THE HEADER IS PRINTED BY THE MACHINE, NOT TYPED — never off your own sense of it. A clock read
+in the same command as the entry is no reading: the header was typed before its output existed. Let the
+write print it:
 
 ```bash
-date +%FT%H:%M                          # Git Bash and other POSIX shells
+{ printf '\n## %s · %s\n' "$(date +%FT%H:%M)" '<short title>'; cat <<'MD'; } >> <journal>
+- DECIDED: …
+MD
 ```
+
+Where that cannot be done — PowerShell, a file-writing tool — read the clock as a call of its own, BEFORE
+the call that writes, and copy its output into the header:
+
 ```powershell
-Get-Date -Format "yyyy-MM-ddTHH:mm"     # PowerShell
+Get-Date -Format "yyyy-MM-ddTHH:mm"
 ```
 
 Late in a session the estimate drifts, and it drifts one way: a real session ran from midday to evening

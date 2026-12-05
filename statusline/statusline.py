@@ -184,7 +184,7 @@ BADGE_TTL, BADGE_RUN_S = 15, 1.5
 
 def badge(d, c):
     """A word about this console from a command the USER names for its project — `badges` in the kit's config.json,
-    {project root: [program, arg, …]} (a gfso project: `gfso whoami`, the name its connection signs as). Never a file
+    {project root: [program, arg, …]} (e.g. a task tool's `whoami`, the name its connection signs as). Never a file
     of the repository: a cloned one would run its own command on every redraw. Read from a cache; one older than
     BADGE_TTL is refreshed in the line's own run — the command its direct child, no shell and no window, ended past
     BADGE_RUN_S — since the command may read this console from the process tree (a detached refresher outlives the

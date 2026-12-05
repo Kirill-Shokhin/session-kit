@@ -44,6 +44,11 @@ task not fit into the frame? The second is not cured by an edit — the skills e
 ordinary logic, not dogma", and a single deviation on common sense is legitimate. We edit only what recurs
 or what led past the point unambiguously.
 
+A rule that got in an agent's way is no evidence against the rule: much of the kit exists to hold the agent
+where it would rather not be. Weigh every complaint against the author's goal — a wording that led the
+work away from it, cost him what he built or put words in his mouth is edited; a rule that only made the
+agent's job harder stays, however many entries ask to loosen it.
+
 ## PHASE 3 — the proposal to the author (a gate)
 
 For every place give a quadruple:
@@ -62,6 +67,7 @@ STOP. You edit only after the author's OK.
 
 The edits go into `~/.claude/kit/`, then `python ~/.claude/kit/install.py` (the skills are installed by
 copying; without a reinstall the edit will not travel), then a commit in the kit's repository with a
-description of WHAT the edit was caused by — the evidence, not the intent. Move the processed entries from
+description of WHAT the edit was caused by — the mechanism that failed, not the intent. The evidence itself
+(entries, incidents, quotes) goes to the author at the gate and stays out of the public repository. Move the processed entries from
 `FEEDBACK.md` to the end of the file under `## Processed <date>`, so that the next review does not count
 them again.
