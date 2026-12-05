@@ -8,6 +8,11 @@ Closing the session. The goal — everything valuable at the RIGHT level, the pr
 self-sufficient, causality and intent carried over, and a clean agent continuing without sagging on the
 goals and without bias. Focus: $ARGUMENTS.
 
+The closing has two callers: the watchdog's stop (or a notice that the context was compacted) and the
+author's word. Neither has come — this is no closing: go back to the work. Below the stop the window is
+not a subject of the work, and a refutation, a dead end or a place that must stop being patched is a
+reason to change course, not to end the session.
+
 Closing costs 1–5% of the context window: it is an assembly of what is already known, not research. It
 becomes expensive only if the session journal was not kept and you have to recall things. Take the frame
 from the `.claude/ritual.md` OF THE WORK. WHICH WORK: the one this session's intake named — the handoff
@@ -25,8 +30,11 @@ WORKING MODE: do NOT turn plan mode on. The ritual must be carried to the end wi
 participation — he may be away from the machine, and a session hanging on a confirmation loses both time
 and context window.
 - ADDITIVE work (journal, handoff, DAG, memory, vector, writing what was missed into the docs) — do it
-  IMMEDIATELY, asking nothing. Something superfluous that got written is cheap; what is not written is
-  recoverable by nothing.
+  IMMEDIATELY, asking nothing. Something superfluous that got written is cheap — written prose, not code: a check added to the product
+  is a change, not a note; what is not written is
+  recoverable by nothing. Long texts — the handoff, the DAG, a friction entry — go through the
+  file-writing tool, not a shell heredoc: a heredoc executes backticks and `$` unless its delimiter is
+  quoted, eats backslashes, and may break on a text of several kilobytes.
 - COMMITS, amends and squashes — also without asking: history is kept logical rather than breeding dozens
   of entries. EVERY git command runs in the repository OF THE WORK. Committing into the neighboring one
   the console happens to stand in is worse than reading its frame by mistake — a wrong read is undone by
@@ -75,7 +83,7 @@ PHASE 3 — THE CAUSAL DAG (what carries "me" over into the new agent):
   the work came from and why it was wrong — the proof of the path.
 - The INTENT on the load-bearing edges: why the author saw it this way, in his own words. That is exactly
   what gives "me".
-- RELIABILITY where it is not obvious: [measurement] — a recompute command exists · [inference] — my
+- RELIABILITY where it is not obvious: [measurement] — a recompute command exists and was run on this state · [inference] — my
   interpretation · [stated] — the author's position · [unverified] — taken on faith from a past handoff.
 - lossy on node content, lossless on topology: collapse a heavy derivation down to its arguments and
   references; an edge and an intent — NEVER. Phrase it AS IT WAS DECIDED in the dialogue, do not
@@ -127,7 +135,17 @@ otherwise under «by situation», with its trigger.
 PHASE 6 — THE FORWARD VECTOR: first the idea the work serves and why it must hold, as you derived it (not a
 quote), and how the next step serves it — a vector without its why is the next agent's narrow window; then
 the open frontier and the next real task; what is parked WITH A REASON; the
-gates and conditions; the goals that must not sag. NAME SEPARATELY EVERY OBLIGATION LEFT WAITING ON THE
+gates and conditions; the goals that must not sag.
+EVERY TASK THE VECTOR CARRIES CARRIES ITS STATEMENT, not only its process («fixing X, waiting for Y»):
+the author's words verbatim, with the question they answered — never a retelling, a retelling shifts the
+meaning — what counts as solved, and how the current work leads there. Work no statement asks for — a
+crutch imitating a solution — is named as such, not carried on. Where the work lives in a task system, the
+statement lives in the task: a correction of the author that changes what the result must be goes into
+the task's description or criteria in the same move, in his words, not only into the journal — through
+that system's own move for changing a task, a deliberate act, never a quiet note; a task someone else
+issued gets that system's objection, carrying his words. The handoff points at the task; the project's
+frame names the system's moves. The why you derive; the what you
+quote. NAME SEPARATELY EVERY OBLIGATION LEFT WAITING ON THE
 AUTHOR'S ANSWER — a pin he has not confirmed, an edit he has not looked at, a step that stands behind a
 gate. It is nobody's until it is written down: this kit itself carried an unset mark and an uninstalled
 edit across sessions for exactly that reason. The top-level goals remain the planned ones, not the
@@ -140,24 +158,38 @@ with no context reconstruct the path, the goals and the intent from what has bee
 and contradictions — as a list, without papering over.
 YOUR BACKGROUND TASKS — list them: your own tasks, not the system's processes. Each is either stopped,
 or left running on purpose with its acceptance made mechanical — the output path and the command that
-checks it go into the handoff. A critic still running is waited for: a verdict arriving after the
-gate rewrites it.
+checks it go into the handoff; one the environment stopped and that was not started again goes there as
+stopped, with the command that restarts it. A critic still running is waited for while the window holds it: a verdict arriving after the gate
+rewrites it. One that has not returned by then — lost, hung, longer than the window allows, or cut off
+by the author's word to close at once — goes into the handoff as not judged, with its brief, and the
+next session runs it again; a verdict on a state your later edits changed judges that older state and
+is weighed as such.
 
 PHASE 8 — CLEANUP (without asking, together with writing the new material): clear out what genuinely will
 not be of use again — superseded drafts, stale pieces of memory, duplicates; update the indexes, do not
-merely append to them.
+merely append to them. An index that is loaded only up to a limit is measured against it at every
+closing — what the limit cuts off is the tail, the newest rules: past it, or with no split into «on
+opening» and «by situation», merge kindred entries and move what is bound to a situation under «by
+situation» before adding more.
 DO NOT TOUCH: rejected branches and the reasons for the rejections (that knowledge stays current forever),
 past sessions' journals and DAGs (provenance), the named boundaries. Git will not bring untracked files
 back — name such deletions out loud.
 
-PHASE 9 — COMMIT: reduce YOUR OWN commits of this session to ONE logical entry — an amend, or
-`git reset --soft <base>` and a single commit on top. THE BASE IS THE NEAREST OF: the last commit not made by this
-session, the last pushed commit, the commit the last mark in `.claude/BASELINE.md` points at, and
-any commit an artifact of the repository names (a provenance field, a snapshot, a floor). Earlier
-sessions' and neighbors' commits are not yours to fold: a reset past a mark destroys the tag and the
-diff every later count is measured from, past a push it rewrites what others already have, past a
-named commit it orphans the reference. The base is HEAD — nothing to fold, commit on top. Public style of message, about the
-result, without process, Co-Authored-By. With a live neighbor in the repository: only explicit paths,
+PHASE 9 — COMMIT. FIRST THE BASE — THE NEAREST OF: the last commit not made by this session, the last
+pushed commit, the commit the last mark in `.claude/BASELINE.md` points at, and any commit something
+names — an artifact of the repository (a provenance field, a snapshot, a floor) or a record kept outside
+git. This session's own handoff is no reason to keep commits apart: fold first, then write the hashes into
+it. The base is HEAD — the usual case wherever neighbors commit or work is pushed as
+it goes — nothing to fold, commit on top. Only above the base, and only when `git log` run right then
+shows every commit there to be YOUR OWN, are they reduced to ONE logical entry — an amend, or
+`git reset --soft <base>` and a single commit on top; a rewrite the environment refuses is asked of the
+author as that one action, and until he does it the commit stands on top. Earlier sessions' and neighbors' commits are not yours to fold: a reset past a
+mark destroys the tag and the diff every later count is measured from, past a push it rewrites what
+others already have, past a named commit it orphans the reference. Public style of message, about the
+result, without process, Co-Authored-By. In a public repository neither the message nor the content
+carries the person or the other projects the work serves — no quotes, records, incidents or «the user
+likes»: the mechanism stays abstract, and the message states what changed and why, not how the session
+went. With a live neighbor in the repository: only explicit paths,
 `commit --only`, `log` and `status` immediately before committing, no history rewriting while the neighbor
 has not been stopped. Pushing — only if the project policy allows it.
 
@@ -186,11 +218,14 @@ below arrives on the same turn, and it is the last thing the session does.
 
 ONE re-check pass will come right after the closing is recorded — do not argue with it and do not skip it: on a filled
 context window your own write-up systematically leaves things unwritten, and this is the only cheap way to
-catch them. WHAT THE RE-CHECK FIXES GOES INTO THE SAME COMMIT, by amend: fixes left in the working tree
-travel into the next session as somebody's unexplained noise.
+catch them. WHAT THE RE-CHECK FIXES GOES INTO THE SAME COMMIT, by amend — only while `git log -1` still shows your
+closing commit, it is not pushed and no neighbor is live in the repository; otherwise into a commit of
+its own on top. Fixes left in the working tree travel into the next session as somebody's unexplained
+noise.
 
 HAVING FINISHED the re-check, tell the author two things and nothing else: what the re-check corrected (or
-that it corrected nothing), and that the closing went through — press `/clear`.
+that it corrected nothing), and that the closing went through — press `/clear`; a stream that ended for good
+(merged into another, finished) says instead that no next agent opens it.
 Nothing else is required of him — the intake will start with his very next message, and what he sees will
 already be the gate.
 Until the switch, make no new decisions: the handoff is written, and anything you decide beyond it on a

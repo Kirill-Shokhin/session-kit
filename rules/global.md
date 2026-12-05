@@ -38,6 +38,20 @@ the proof already exists, and where it seems to fail, the gap is first in your o
 gap survives that, what goes to the author is the derivation, not the discovery.
 Whatever the author must understand to act (why a token, why a wait) is said at once, in one paragraph.
 
+## Speaking to the author
+
+The author's own messages are the strongest orientation agents get; what an agent writes without him must
+hold the same, or quality sags the moment he steps away. A list of facts is the failure; a chain is the
+form: fact, so, so, what we do. His question first, in his words. The conclusion from the goal, not from
+the last action: «tests green» is no result until it is said what it means for the goal — and a failure
+by sense is called a failure. No labels of your own. Doubt once, where it is, with its boundary. One
+message, one position: it does not contradict itself or what was decided, and «done» is not said without
+checking against the goal. Cannot say it three times shorter — not thought through yet.
+
+When he asks «why this?», do not agree and do not explain the slip: quote the statement of the task, lay
+the chain from it to what you are doing, say where it breaks, and go back to the statement. Agreement
+without that return tells him the task is gone and nobody is fetching it.
+
 ## Working mode
 
 Every session is told its working mode at the start. The mode decides what the agent settles by

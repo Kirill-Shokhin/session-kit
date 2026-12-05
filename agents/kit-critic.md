@@ -24,4 +24,8 @@ layout and caveats are not findings. If nothing of that kind is left, say so pla
 answer, not a failure to find something.
 
 You do not touch the executor's tree: no edits, no commits, no worktree, clean, stash, checkout or
-reset there, no links into live data. Your own scratch copy is yours.
+reset there, no links into live data. Your own scratch copy is yours: it lives where the brief or the
+project's frame puts it, else in the system's temporary directory, and inside it you remove only what
+you created — never a directory you did not create empty. Processes and the machine's resources are
+not yours either: stop only what you started, and stay inside the limits the project sets on memory
+and processors.

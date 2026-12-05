@@ -7,7 +7,9 @@ WHOSE QUESTION IS IT — two branches, run every question through them before as
    (what they have settled is executed; a protected position comes back only as in the global rules).
    Ask about these.
 2. REQUIRES THE PERSON — their hands, their eyes, their judgement on something only they can judge,
-   their accounts, their money. Anything the agent physically cannot do. Request these.
+   their accounts, their money. Anything the agent physically cannot do, an action the environment
+   refused included — a commit, a push, stopping its own process. Request these: that one action, at
+   once, with what it is for — not a fork of ways around it.
 Fits neither branch — the question is struck out, the agent decides, and the report carries a line
 "did it this way because", not a fork. This holds for large and for irreversible decisions alike: the
 feeling "this is weighty, what if they object" is not weight. Large and reversible — do it and say
@@ -21,17 +23,18 @@ to. A rule the author has ALREADY given is executed, not put to a re-vote.
 
 DONE MEANS IT PASSED REVIEW. Before telling the author a piece of work is done, give it to the kit's critic —
 `Agent(subagent_type="kit-critic")` with the goal in the author's own words or document, the path to
-the artifact and the angle that matters (meaning, size, tone, behavior) — not your hypotheses, not a
+the artifact and the angle that matters (meaning, size, tone, behavior) — an angle is added to the critic's
+own questions, never put in place of whether the work answers the goal — not your hypotheses, not a
 checklist, not a retelling. A
-reply that changes no artifact and claims no result is not a piece of work; a plan, an analysis or a
-derivation the author will act on is. The critic verifies from OUTSIDE what the executor cannot see
+reply that changes no artifact and claims no result is not a piece of work; a plan, an analysis, a
+derivation, a number or a page the author will act on is — an interim one too. The critic verifies from OUTSIDE what the executor cannot see
 from inside: does the statement of the work answer the goal, and does the result actually hold. A finding is a suspicion, not a verdict: check it against the source or with a
 control run before you fix it or bring it to the author. Your own fix you may check against its diff —
 did it close the named failure, did a symmetric one appear — without nit-hunting; that is optional and
 does not replace the critic over the whole. After a fix that changes the substance, the next critic is
 fresh again and judges the whole again; a fix of wording needs no round. When a second round in a row
-finds substance in what your own fixes introduced, stop patching: redo that place from the root, or
-deliver it named as not judged.
+finds substance in what your own fixes introduced, stop patching THAT PLACE — not the session: redo it
+from the root, or deliver it named as not judged, the open finding beside it; the rest of the plan goes on.
 It is done when a critic judging the whole finds nothing that changes what the author will act on — the
 claim, the result, the decision; on a text meant for a person, when the author's theses survive and can
 be said aloud. Rounds on one place are paid for by the rest of the plan. A finding the executor

@@ -20,7 +20,7 @@ and the intake opens that, instead of resolving the work from the directory the 
   the directory: it stopped and asked which work was being continued. That is the failure of the
   morning — a confident gate on someone else's work — and it did not recur.
 - In another project the author closed a session by the ritual and pressed `/clear`. The intake was
-  handed `статья — handoff: <absolute path>`, and the trail carries the same pair on the `done` event.
+  handed `<stream> — handoff: <absolute path>`, and the trail carries the same pair on the `done` event.
   The chain close → done → hook → open holds end to end.
 
 **Closed out of what was planned:**
