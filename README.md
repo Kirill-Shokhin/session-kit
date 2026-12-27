@@ -22,7 +22,7 @@ git clone https://github.com/Kirill-Shokhin/session-kit ~/.claude/kit
 python ~/.claude/kit/install.py
 ```
 
-Requires Python 3.8+, nothing else. Restart Claude Code afterwards so the settings are picked up.
+Requires Python 3.8+ and a Claude Code version with mods (tested on 2.1.358): the subagent rows come from the kit's mod. Restart Claude Code afterwards so the settings are picked up.
 
 ```bash
 python ~/.claude/kit/install.py --update              # pull a fresh version and reinstall
@@ -248,7 +248,7 @@ kit/
     precompact.py        PreCompact: marks the session as compacted
   statusline/
     statusline.py        status line: own window, swarm, subscription limits
-    subagent.py          a line for each subagent with its own percentage
+  mods/kit-swarm/        a mod: each subagent row shows its window fill; writes the swarm snapshot
   bin/
     ctx.py               the same data from an ordinary terminal, outside Claude Code
   rules/                 global.md (goes into CLAUDE.md), autonomous.md, stepwise.md
@@ -347,7 +347,7 @@ Pro and Max subscribers and only after the model's first reply in the session.
 
 ## How to turn it off
 
-Remove the `statusLine` and `subagentStatusLine` keys and the hooks with `kit/hooks/` paths from
+Remove the `statusLine` key, the kit-swarm path from `env.CLAUDE_CODE_PLUGIN_DIRS`, and the hooks with `kit/hooks/` paths from
 `~/.claude/settings.json` — or restore the newest `settings.json.bak-*`. Two more things the installer
 wrote and this does NOT undo:
 

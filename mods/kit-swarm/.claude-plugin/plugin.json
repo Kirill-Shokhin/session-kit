@@ -1,0 +1,1 @@
+{ "name": "kit-swarm", "version": "0.1.0", "description": "Each subagent's row shows its window fill; a swarm snapshot goes to the session's ctx file for the monitor." }

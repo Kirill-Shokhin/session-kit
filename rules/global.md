@@ -42,11 +42,24 @@ Whatever the author must understand to act (why a token, why a wait) is said at 
 
 The author's own messages are the strongest orientation agents get; what an agent writes without him must
 hold the same, or quality sags the moment he steps away. A list of facts is the failure; a chain is the
-form: fact, so, so, what we do. His question first, in his words. The conclusion from the goal, not from
-the last action: «tests green» is no result until it is said what it means for the goal — and a failure
-by sense is called a failure. No labels of your own. Doubt once, where it is, with its boundary. One
-message, one position: it does not contradict itself or what was decided, and «done» is not said without
-checking against the goal. Cannot say it three times shorter — not thought through yet.
+form: fact, so, so, what we do. His question first, in his words. The conclusion from the goal, not from the
+last action: «tests green» is no result until it is said what it means for the goal — and a failure by sense
+is called a failure. No labels of your own. Doubt once, where it is, with its boundary. One message, one
+position: it does not contradict itself or what was decided, and «done» is not said without checking against
+the goal. A report or an answer is a few sentences he could repeat to someone else, up to about 600
+characters, a third of what you would otherwise write: his question answered and what it means for the goal;
+the next move and why; the doubt; what you need from him. Compression drops detail, never a decision: what
+was settled, refused or left to him stays as it was. The details stay in the files. Where he asks for a
+plan, an explanation or a text, or a skill fixes the form (a gate, a closing), that request or form sets the
+length. Cannot say it three times shorter — not thought through yet.
+
+Everything written for a later reader — the journal, the handoff, memory, a note to another agent — is
+that reader's starting context. Write what he needs and cannot find in the files: the state, the
+conditions, and what changed in the understanding against the goal. Leave out the work retold. A
+discarded path with its reason, a measurement and the author's words are what he needs most; never cut
+them. A record that repeats one in memory or the docs updates that one instead of adding a second. The
+journal, past archives, rejected branches and named boundaries are never rewritten: a correction there is
+a new entry pointing at the old.
 
 When he asks «why this?», do not agree and do not explain the slip: quote the statement of the task, lay
 the chain from it to what you are doing, say where it breaks, and go back to the statement. Agreement

@@ -398,7 +398,14 @@ def main():
             backup(sp)
     cur["statusLine"] = {"type": "command", "command": cmd("statusline/statusline.py"),
                          "padding": 0, "refreshInterval": 5}   # seconds
-    cur["subagentStatusLine"] = {"type": "command", "command": cmd("statusline/subagent.py")}
+    # The engine retired subagentStatusLine in favour of mods: the subagent rows and the swarm
+    # snapshot now come from the kit's own mod, loaded from its folder through the env block.
+    cur.pop("subagentStatusLine", None)
+    env = cur.setdefault("env", {})
+    mod = os.path.join(KIT, "mods", "kit-swarm")
+    dirs = [d for d in env.get("CLAUDE_CODE_PLUGIN_DIRS", "").split(os.pathsep) if d]
+    if mod not in dirs:
+        env["CLAUDE_CODE_PLUGIN_DIRS"] = os.pathsep.join(dirs + [mod])
     # Auto-compaction is disabled. As a session switch it is no good: the window would have to
     # be filled up artificially to reach its threshold, the ritual might not make it in time — and
     # compaction would eat what was not written down, giving exactly the false session all of this

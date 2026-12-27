@@ -17,9 +17,11 @@ import ctxlib  # noqa: E402
 # The speech rule lives in global.md, read once at the top of a long context; by the middle of a session the
 # agent answers from its working layer instead. A line beside each message keeps it where the answer is
 # written.
-SPEECH = ("Answering the author: his question first, in his words; the conclusion from the goal, a chain "
-          "not a list; no labels of your own; doubt once, with its boundary. Cannot say it three times "
-          "shorter — not thought through yet.")
+SPEECH = ("Answering the author with a report or an answer: a few sentences he could repeat, up to ~600 "
+          "characters — his question answered and what it means for the goal, the next move and why, the doubt "
+          "with its boundary, what you need from him. A chain, not a list; no labels of your own; details stay "
+          "in the files, while what was settled, refused or left to him stays as it was. A plan, an "
+          "explanation or a text he asks for, or a form a skill fixes, sets its own length.")
 WHY = re.compile(r"зачем|почему|не понял|непонятно|не понятно|опять|я же (сказал|говорил|просил)", re.I)
 WHY_HINT = (" If he questions the direction (not a technical why, not a plain «explain again»): do not "
             "agree and do not explain the slip — quote the task's statement, lay the chain from it to what "

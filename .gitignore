@@ -20,3 +20,7 @@ __pycache__/
 /commands/
 # Personal layer: own glossary and own skills, laid over the public ones
 /skills-local/
+
+# Written by the engine beside a loaded mod: its API types for the editor
+/mods/*/tsconfig.json
+/mods/*/.claude-plugin/types/

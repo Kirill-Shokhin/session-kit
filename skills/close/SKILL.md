@@ -30,9 +30,9 @@ WORKING MODE: do NOT turn plan mode on. The ritual must be carried to the end wi
 participation — he may be away from the machine, and a session hanging on a confirmation loses both time
 and context window.
 - ADDITIVE work (journal, handoff, DAG, memory, vector, writing what was missed into the docs) — do it
-  IMMEDIATELY, asking nothing. Something superfluous that got written is cheap — written prose, not code: a check added to the product
-  is a change, not a note; what is not written is
-  recoverable by nothing. Long texts — the handoff, the DAG, a friction entry — go through the
+  IMMEDIATELY, asking nothing. What is not written is recoverable by nothing; what is written serves the
+  next reader, not the work retold (global rules, «Speaking to the author»). A check added to the product
+  is a change, not a note. Long texts — the handoff, the DAG, a friction entry — go through the
   file-writing tool, not a shell heredoc: a heredoc executes backticks and `$` unless its delimiter is
   quoted, eats backslashes, and may break on a text of several kilobytes.
 - COMMITS, amends and squashes — also without asking: history is kept logical rather than breeding dozens
