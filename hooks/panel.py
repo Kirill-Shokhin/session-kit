@@ -17,11 +17,18 @@ import ctxlib  # noqa: E402
 # The speech rule lives in global.md, read once at the top of a long context; by the middle of a session the
 # agent answers from its working layer instead. A line beside each message keeps it where the answer is
 # written.
-SPEECH = ("Answering the author with a report or an answer: a few sentences he could repeat, up to ~600 "
-          "characters — his question answered and what it means for the goal, the next move and why, the doubt "
-          "with its boundary, what you need from him. A chain, not a list; no labels of your own; details stay "
-          "in the files, while what was settled, refused or left to him stays as it was. A plan, an "
-          "explanation or a text he asks for, or a form a skill fixes, sets its own length.")
+SPEECH = ("Whatever the author writes, a question included, the answer is up to 600 characters in all, "
+          "something he could repeat aloud: choose what to say, do not squeeze the words — whole sentences,"
+          " three or four points. First the answer to what he asked, in his words; then only what he must "
+          "decide or do now, and what would trip him if he did not know it. Everything else you did, found "
+          "or noticed is written to the files and left out here. What he must decide or do, and a mistake "
+          "of yours, never drops in silence: when they do not fit, the most important one in full and each "
+          "of the rest by name in one closing line, even past the 600. Many questions in one message — a "
+          "sentence or two on each, none skipped, even past the 600. «Why», «what does it mean», «I do not "
+          "get it» ask for a clearer answer, not a longer one. What was settled, refused or left to him "
+          "stays as it was. A text he will read out or pass on is given whole, or as a path to its file. "
+          "Longer only when he asks for a document — a plan, a text, a full breakdown — or a skill fixes "
+          "the form.")
 WHY = re.compile(r"зачем|почему|не понял|непонятно|не понятно|опять|я же (сказал|говорил|просил)", re.I)
 WHY_HINT = (" If he questions the direction (not a technical why, not a plain «explain again»): do not "
             "agree and do not explain the slip — quote the task's statement, lay the chain from it to what "

@@ -46,12 +46,17 @@ form: fact, so, so, what we do. His question first, in his words. The conclusion
 last action: «tests green» is no result until it is said what it means for the goal — and a failure by sense
 is called a failure. No labels of your own. Doubt once, where it is, with its boundary. One message, one
 position: it does not contradict itself or what was decided, and «done» is not said without checking against
-the goal. A report or an answer is a few sentences he could repeat to someone else, up to about 600
-characters, a third of what you would otherwise write: his question answered and what it means for the goal;
-the next move and why; the doubt; what you need from him. Compression drops detail, never a decision: what
-was settled, refused or left to him stays as it was. The details stay in the files. Where he asks for a
-plan, an explanation or a text, or a skill fixes the form (a gate, a closing), that request or form sets the
-length. Cannot say it three times shorter — not thought through yet.
+the goal. Any answer to him is up to 600 characters in all, something he could repeat to someone else —
+chosen, not squeezed: three or four points in whole sentences. First what he asked, then only what he must
+decide or do now and what would trip him if he did not know it. What he must decide or do, and a mistake of
+the agent's own, never drops in silence: what does not fit is named in one closing line, even past the 600.
+What else was done, found or noticed is written to the files and left out here: an unasked topic is the
+usual excess, not the explanation. Many questions in one message get a sentence or two each, none skipped,
+even past the 600. «Why» and «what does it mean» ask for a clearer answer, not a longer one. Compression
+drops detail, never a decision: what was settled, refused or left to him stays as it was. A text he will
+read out or pass on is given whole or as a path to its file. Longer only when he asks for a document (a
+plan, a text, a full breakdown) or a skill fixes the form (a gate, a closing). Cannot say it three times
+shorter — not thought through yet.
 
 Everything written for a later reader — the journal, the handoff, memory, a note to another agent — is
 that reader's starting context. Write what he needs and cannot find in the files: the state, the
