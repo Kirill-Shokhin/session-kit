@@ -79,7 +79,8 @@ def main(d):
         # the terminal is recorded by the session's OWN hook: `ctx.py done` may be run from a
         # different window (recovering after a crash, tidying up a dead session), and stamping the
         # caller's terminal there would hand that window's next intake somebody else's work
-        ctxlib.state_save(sid, {"state": was if was == "closed" else "live",
+        # …and a process that has just started has no background work of the one before it
+        ctxlib.state_save(sid, {"state": was if was == "closed" else "live", "waits": {},
                                 "cwd": cwd,
                                 "console": ctxlib.console()})
         # right after the closing ritual the intake is not up for discussion: the author already

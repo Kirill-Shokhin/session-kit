@@ -110,7 +110,8 @@ def main():
         # after which the intake matched nothing and the next agent was told nothing at all. The
         # hook writes the same field into the state file, so one of the two always knows.
         cwd = d.get("cwd") or st.get("cwd") or os.getcwd()
-        ctxlib.state_save(sid, {"state": "closed", "stream": stream, "handoff": h})
+        ctxlib.state_save(sid, {"state": "closed", "went_on": False, "recheck_asked": False,
+                                "blocked_at": d.get("pct"), "stream": stream, "handoff": h})
         # THE TERMINAL OF THE SESSION BEING CLOSED, and nobody else's. Its own hook wrote it into
         # the session state. If the state is gone — SessionEnd removes it, so tidying up after a
         # dead session lands here — the terminal is UNKNOWN, and unknown must stay unknown: taking

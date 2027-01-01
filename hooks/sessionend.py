@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""The SessionEnd event: remove the state of a session that has ended.
+"""The SessionEnd event: remove the state of a session that has ended. Its flags go only with a `/clear`: a
+conversation left by `/exit` comes back under the same id, closed or asking just as it was.
 
 Without it the list of live ones keeps windows closed an hour ago: the state file stays, and
 there is nothing to tell "the agent is thinking" from "the console has long been gone"."""
@@ -12,7 +13,7 @@ def main(d):
     sid = d.get("session_id")
     if not sid:
         return
-    for suffix in (".json", ".state.json", ".swarm.json"):
+    for suffix in (".json", ".swarm.json") + ((".state.json",) if d.get("reason") == "clear" else ()):
         try:
             os.remove(os.path.join(ctxlib.CTX_DIR, sid + suffix))
         except OSError:

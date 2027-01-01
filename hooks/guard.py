@@ -11,7 +11,7 @@ watchdog stays silent until the window grows, and demands again — the more ins
 the limit is. It goes quiet for good only after the ritual has been performed. Otherwise a pair of
 "got it, ok" would cost the closing altogether.
 """
-import json, os, re, sys
+import json, os, re, sys, time
 
 sys.path.insert(0, os.path.join(os.path.expanduser("~"), ".claude", "kit"))
 import ctxlib  # noqa: E402
@@ -83,6 +83,20 @@ def err(text):
     NOTE[:] = []
 
 
+def waiting(d, was):
+    """What the session stands waiting for, for whoever lists sessions (a panel, a terminal manager): an idle
+    prompt looks the same whether the answer is the person's or the session's own background work will wake it.
+    `waits` keeps when each task was first seen: a server left running for hours is not something awaited, and
+    only its age tells it from a long test."""
+    now, seen = time.time(), was.get("waits") or {}
+    work = [(t.get("id"), t.get("type")) for t in d.get("background_tasks") or []]
+    work += [(t.get("id"), "wake") for t in d.get("session_crons") or []]
+    msg = d.get("last_assistant_message")
+    tail = " ".join([x for x in msg.splitlines() if x.strip()][-2:]) if isinstance(msg, str) else ""
+    return {"stopped_at": now, "asks": bool(re.search(r"\?(?=[\s*_`»\")]|$)", tail)),
+            "waits": {i: seen.get(i) or {"type": kind, "since": now} for i, kind in work if i}}
+
+
 def snooze(pct, c):
     """By how much the window must grow before demanding again.
     The closer the limit, the shorter the deferral; zero is not allowed — that would be a loop."""
@@ -120,6 +134,13 @@ def main(d):
         NOTE.append("YOUR SESSION ID CHANGED without a session start (the conversation was moved "
                     "into a background job or resumed elsewhere). It is now %s — use it, not the "
                     "one in your context, in every ctx.py call (verified, done).\n\n" % sid)
+    try:                           # for the eyes only: it must not cost the stop
+        st = ctxlib.state_save(sid, waiting(d, st))
+    except Exception:
+        pass
+    # THE AUTHOR WENT ON IN A CLOSED CONSOLE: that is new work, with a window, a critic and a closing of its own.
+    # A word of thanks is not — the demand to close comes back only when the window has grown past the last one.
+    closed = st.get("state") == "closed" and not st.get("went_on")
     u = ctxlib.usage(sid, d.get("transcript_path"))
     pct = u[0] if u else None
 
@@ -132,7 +153,7 @@ def main(d):
     # is, once a new portion of work has appeared. Throttling by only one of the two produced both
     # extremes in turn: a demand on every single turn, and silence for the rest of the session.
     if (c.get("mode", "autonomous") == "autonomous"
-            and st.get("state") != "closed"
+            and not closed
             and (pct is None or pct < c["hard_pct"])
             and (hit := is_delivery(d.get("last_assistant_message")))):
         # A SESSION ALREADY CLOSED IS NOT GATED. The ritual ends by declaring the work finished,
@@ -178,6 +199,9 @@ def main(d):
                 "The author looks at a result that passed a check, not at the moment when it seemed",
                 "to you that the work had ended.",
                 "",
+                "These words hand over no result — they name what is prepared, restored or still running:",
+                "carry on, this needs no reply.",
+                "",
                 "You ALREADY ran the check and it passed — just count it in and deliver, do not",
                 "run it again:",
                 "    python \"%s\" verified %s" % (CTX_CMD, sid),
@@ -213,7 +237,7 @@ def main(d):
         pass
 
     # the ritual is done — one recheck pass is left
-    if st.get("state") == "closed":
+    if closed:
         if not st.get("recheck_asked"):
             ctxlib.state_save(sid, {"recheck_asked": True})
             ctxlib.event("recheck", sid, pct, d.get("cwd", ""))
@@ -236,7 +260,7 @@ def main(d):
             # the record of "already blocked here" guards against a loop, but losing it must not
             # lose the block itself: the message and the code below matter more
             try:
-                ctxlib.state_save(sid, {"blocked_at": pct})
+                ctxlib.state_save(sid, {"blocked_at": pct, "went_on": False, "state": "live"})
             except Exception:
                 pass
             ctxlib.event("block", sid, pct, d.get("cwd", ""))
@@ -292,6 +316,11 @@ def main(d):
 # reading the globals here would read them BEFORE main() ever set them
 def run(d):
     rc = main(d)
+    if rc == 2:                    # held back, the turn goes on: this was no stop
+        try:
+            ctxlib.state_save(d["session_id"], {"stopped_at": None, "asks": False})
+        except Exception:
+            pass
     if NOTE and rc != 2:
         out("")
     return rc

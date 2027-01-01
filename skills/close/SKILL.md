@@ -19,6 +19,8 @@ from the `.claude/ritual.md` OF THE WORK. WHICH WORK: the one this session's int
 path `open` was given. No intake ran this session — ask the author in one line which work is closing, and
 only with no answer does the current directory become the subject. Every path below (journal, archive,
 baseline), the push policy and every git command come from that frame.
+WORK THE AUTHOR GAVE THIS CONSOLE OUTSIDE THE STREAM does not change which work is closing: its state goes into a
+document in the folder it belongs to, and the handoff carries one section with the link, its open ends and his words.
 
 A session that has no work at all — a one-off in a directory that has no ritual — writes NO frame and no
 handoff: close it with `ctx.py done <session id> <stream> -` and stop there. No file — create it yourself from
@@ -28,7 +30,9 @@ there (pushing, the project's main document, the streams, the last verified vers
 
 WORKING MODE: do NOT turn plan mode on. The ritual must be carried to the end without the author's
 participation — he may be away from the machine, and a session hanging on a confirmation loses both time
-and context window.
+and context window. A new request of his that arrives once the closing has begun does not reopen the work: it
+goes first in the vector, in his words, he is told so in one line, and the closing is finished.
+Where the work's frame and this skill differ — a commit trailer, a path, an order — the frame wins.
 - ADDITIVE work (journal, handoff, DAG, memory, vector, writing what was missed into the docs) — do it
   IMMEDIATELY, asking nothing. What is not written is recoverable by nothing; what is written serves the
   next reader, not the work retold (global rules, «Speaking to the author»). A check added to the product
@@ -159,11 +163,16 @@ and contradictions — as a list, without papering over.
 YOUR BACKGROUND TASKS — list them: your own tasks, not the system's processes. Each is either stopped,
 or left running on purpose with its acceptance made mechanical — the output path and the command that
 checks it go into the handoff; one the environment stopped and that was not started again goes there as
-stopped, with the command that restarts it. A critic still running is waited for while the window holds it: a verdict arriving after the gate
-rewrites it. One that has not returned by then — lost, hung, longer than the window allows, or cut off
-by the author's word to close at once — goes into the handoff as not judged, with its brief, and the
-next session runs it again; a verdict on a state your later edits changed judges that older state and
-is weighed as such.
+stopped, with the command that restarts it. Subagents and background commands outlive `/clear` and report into
+the next session of this console; only a restart of the machine or of the console ends them.
+NOTHING RUNNING HOLDS THE CLOSING BACK, a critic included: a session that waited for a verdict first was
+cleared before its closing was recorded, and the next one was opened on nothing. Write the handoff with
+the piece named as not judged — the critic's brief, what it judges, where its verdict lands — and record
+the closing. A verdict that comes before `/clear` is folded in at the re-check; one that comes after is the next
+session's to weigh, or to run again if it was lost. A verdict on a state your later edits changed judges that
+older state and is weighed as such.
+ADDRESSES ALREADY GIVEN TO THE AUTHOR to look at — a local server, a page — are opened once more: a dead one is
+raised again or named to him as dead.
 
 PHASE 8 — CLEANUP (without asking, together with writing the new material): clear out what genuinely will
 not be of use again — superseded drafts, stale pieces of memory, duplicates; update the indexes, do not
@@ -231,7 +240,9 @@ already be the gate.
 Until the switch, make no new decisions: the handoff is written, and anything you decide beyond it on a
 filled context window will not get into it. If the author keeps working in this console instead of
 pressing `/clear`, that is a new session of the same work: a new journal with its own slug (skill mark),
-closed on its own.
+closed on its own. That closing starts from every message of his since the previous one, read in the transcript and not
+from memory — a verdict of his that never reached the journal is found nowhere else — and its handoff takes over what
+the previous one left undone, so that one handoff is enough to open the work.
 
 FLEXIBILITY: this is ordinary logic, not dogma; if the task does not fit — surface it and adapt, do not
 autopilot.

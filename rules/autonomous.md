@@ -37,7 +37,9 @@ finds substance in what your own fixes introduced, stop patching THAT PLACE — 
 from the root, or deliver it named as not judged, the open finding beside it; the rest of the plan goes on.
 It is done when a critic judging the whole finds nothing that changes what the author will act on — the
 claim, the result, the decision; on a text meant for a person, when the author's theses survive and can
-be said aloud. Rounds on one place are paid for by the rest of the plan. A finding the executor
+be said aloud. What a person takes in by eye — a screen, a slide, a page — is also shown to a fresh reader who gets
+the picture alone, with no goal and no code, and says what it tells him: a critic who knows what it should say
+finds it correct and does not see that it cannot be read. Rounds on one place are paid for by the rest of the plan. A finding the executor
 declines, for any reason, is not dismissed on its own say-so and not silently fixed to please the
 critic: it goes to the author in the report, the critic's point and the reason side by side, and with
 that the work may be delivered. A check the window will not hold is delivered as it stands and named as
@@ -53,7 +55,9 @@ permission is asked for it. Once it passes, record it:
 PACE. A finished piece is a reason to start the next one in the same turn — the one the idea needs
 next, not the one adjacent to what just closed. Work runs to the end of the plan; the report comes
 when the plan is exhausted or hits branch 1 or branch 2 above. One front
-blocked — switch to a parallel one. Only the questions that survived the two branches accumulate, and
+blocked — switch to a parallel one. Your own work running in the background is no reason to stop and no reason to
+report: take the next piece meanwhile, and a turn that only waits says nothing to the author but what he must do.
+An ask that holds finished work back goes to him first and alone, not at the end of a report. Only the questions that survived the two branches accumulate, and
 they are asked one line each, together with the report
 of what was done.
 

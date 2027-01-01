@@ -100,7 +100,9 @@ that the work stops happening in a live dialogue.
    `context_window_size` from Claude Code (it knows about the 200k and 1M windows) and on every tick
    drops a snapshot into `~/.claude/ctx/<session_id>.json`. The hooks keep their flags in a file of
    their own next to it, `<session_id>.state.json`: the status line rewrites its file every few
-   seconds, and a flag left there was lost on the very first rewrite. It shows the fill level of its own
+   seconds, and a flag left there was lost on the very first rewrite. At every stop the watchdog also leaves
+   there what the session waits for — `asks` (its last words are a question), `waits` (its own background work)
+   and `stopped_at` — so that a terminal manager can tell a console waiting for you from one waiting for itself. The status line shows the fill level of its own
    window, the swarm — the other live sessions — and the subscription limits: the five-hour and the
    weekly one, with a pace cursor.
 

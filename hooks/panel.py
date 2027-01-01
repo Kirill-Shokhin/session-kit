@@ -45,6 +45,16 @@ def main(d):
     # prompt — that way the intake starts regardless of what the author wrote.
     sid = d.get("session_id")
     st = ctxlib.state_load(sid) if sid else {}
+    p = d.get("prompt") or ""
+    # Messages of other sessions and task notices arrive through the same event; they are not the author.
+    his = not re.search(r"<(agent-message|cross-session-message|task-notification)", p)
+    if sid:                        # a turn has begun: the last stop (guard.py) is over; `waits` keeps the ages of its tasks
+        try:
+            ctxlib.state_save(sid, {"stopped_at": None, "asks": False,
+                                    "went_on": st.get("went_on", False) or bool(
+                                        his and (st.get("state") == "closed" or st.get("blocked_at")))})
+        except Exception:
+            pass
     if st.get("pending_open"):
         ctxlib.state_save(sid, {"pending_open": False})
         pend = st.get("pending_open")
@@ -53,9 +63,7 @@ def main(d):
                    + ("" if isinstance(pend, dict) and pend.get("choices") else
                       " Verify what is written against reality, give the gate, answer, then work on.")
                    + " If the message cancels the intake — obey it.")
-    p = d.get("prompt") or ""
-    # Messages of other sessions and task notices arrive through the same event; they are not the author.
-    if ctxlib.cfg()["speech_hint"] and not re.search(r"<(agent-message|cross-session-message|task-notification)", p):
+    if ctxlib.cfg()["speech_hint"] and his:
         ctx.append(SPEECH + (WHY_HINT if WHY.search(p) else ""))
     if ctx:
         sys.stdout.write(json.dumps({"hookSpecificOutput": {
