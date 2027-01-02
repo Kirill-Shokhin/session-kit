@@ -1,0 +1,87 @@
+onboarding = false
+
+[theme]
+name = "catppuccin"
+
+[terminal]
+# включает conda-среду папки проекта, см. комментарий внутри
+default_shell = "@HOME@\\.herdr\\shell.cmd"
+
+[update]
+version_check = false   # обновления вручную: herdr update
+manifest_check = true   # правила, по которым Herdr узнаёт «работает / ждёт»; без них статусы устареют
+
+[ui.toast]
+delivery = "system"
+
+[ui.sound]
+enabled = false
+
+# Ходить по списку: ни одна клавиша не зависит от раскладки
+[keys]
+prefix = "f12"   # не ctrl+b: этой клавишей Claude уводит команду в фон
+previous_agent = "ctrl+up"
+next_agent = "ctrl+down"
+
+[[keys.command]]
+key = "f3"
+type = "plugin_action"
+command = "local.tree.menu"
+description = "меню сессии"
+
+[[keys.command]]
+key = "f2"
+type = "plugin_action"
+command = "local.tree.next"
+description = "к следующей сессии, которая ждёт"
+
+[[keys.command]]
+key = "f4"
+type = "plugin_action"
+command = "local.tree.naps"
+description = "спрятать или показать спящие"
+
+# Усыпить: Claude закрывается и отдаёт память, вкладка остаётся в списке (~/.herdr/sleep.py)
+[[keys.command]]
+key = ["prefix+shift+z", "prefix+Я"]   # второе - то же при русской раскладке
+type = "shell"
+command = '@PYTHONW@ -X utf8 %USERPROFILE%\.herdr\sleep.py one'
+description = "усыпить эту сессию"
+
+[[keys.command]]
+key = ["prefix+alt+z", "prefix+alt+я"]
+type = "shell"
+command = '@PYTHONW@ -X utf8 %USERPROFILE%\.herdr\sleep.py idle'
+description = "усыпить все свободные, кроме этой"
+
+[ui]
+sidebar_width = 46
+sidebar_max_width = 60
+# заголовок окна и подсказка на панели задач: у вкладки уже стоит знак состояния
+window_title = "{tab} · {workspace}"
+
+# справа от вкладок: кто ждёт автора, кроме открытой сессии; текст пишет ~/.herdr/tree
+tab_bar_right = [{ type = "command", command = 'type "%LOCALAPPDATA%\herdr\plugins\local.tree\turn.txt"', interval_seconds = 2 }]
+
+# Проекты: имя и сколько в нём спит, статусы - в списке сессий
+[ui.sidebar.spaces]
+rows = [["workspace", { token = "$naps", fg = "#6c7086" }]]
+
+# Сессии: всё пишет дополнение ~/.herdr/tree. Закрашенный кружок - ход автора
+[ui.sidebar.agents]
+rows = [
+  [{ token = "$project", fg = "#89b4fa", bold = true }, { token = "$rest", fg = "#6c7086", bold = true }],
+  [
+    { token = "$row", fg = "#cdd6f4", rules = [{ contains = "· ", fg = "#6c7086" }, { contains = "●", fg = "#ffffff", bold = true }] },
+    { token = "$state", fg = "#a6adc8", rules = [
+      { starts_with = "ждёт ответа", fg = "#f38ba8", bold = true },
+      { starts_with = "готово", fg = "#a6e3a1", bold = true },
+      { starts_with = "нажми", fg = "#cba6f7", bold = true },
+      { starts_with = "работает", fg = "#f9e2af" },
+      { starts_with = "закрывается", fg = "#fab387" },
+      { starts_with = "ждёт своих", fg = "#89dceb" },
+    ] },
+    { token = "$fill", fg = "#7f849c" },
+    { token = "$full", fg = "#f38ba8" },
+  ],
+]

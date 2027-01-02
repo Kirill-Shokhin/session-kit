@@ -1,0 +1,37 @@
+id = "local.tree"
+name = "Список сессий"
+version = "0.6.0"
+min_herdr_version = "0.9.5"
+description = "Все сессии по проектам: чего ждёт, с какого времени, сколько заполнено; прыжок к той, что ждёт."
+platforms = ["windows"]
+
+[[startup]]
+command = ["@PYTHONW@", "-X", "utf8", "tree.py", "watch"]
+
+[[startup]]
+command = ["@PYTHONW@", "-X", "utf8", "mouse.py"]
+
+[[actions]]
+id = "menu"
+title = "Меню открытой сессии"
+command = ["@PYTHONW@", "-X", "utf8", "menu.py"]
+
+[[actions]]
+id = "mouse"
+title = "Запустить правую кнопку, если она не открывает меню"
+command = ["@PYTHONW@", "-X", "utf8", "mouse.py"]
+
+[[actions]]
+id = "watch"
+title = "Запустить список, если он не обновляется"
+command = ["@PYTHONW@", "-X", "utf8", "tree.py", "watch"]
+
+[[actions]]
+id = "next"
+title = "К следующей сессии, которая ждёт"
+command = ["@PYTHONW@", "-X", "utf8", "tree.py", "next"]
+
+[[actions]]
+id = "naps"
+title = "Спрятать или показать спящие"
+command = ["@PYTHONW@", "-X", "utf8", "tree.py", "naps"]
